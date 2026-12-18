@@ -461,7 +461,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   flex-direction: column;
   align-items: flex-start;
 }
-.award-text .kicker { line-height: 1; margin-top: -2px; }
+.award-text .kicker { line-height: 1; margin-top: 15px; }
 .award-title {
   margin-top: -9px;
   font-family: var(--font-display);
@@ -484,7 +484,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   max-width: 472px;
   color: var(--muted);
 }
-.award-text .btn { margin-top: auto; }
+.award-text .btn { margin-top: inherit; }
 .award-desc { margin-bottom: 32px; }
 
 /* =========================================================
