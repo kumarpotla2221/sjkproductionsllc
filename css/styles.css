@@ -236,6 +236,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   opacity: .56;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -862,7 +863,37 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
   .contact { grid-template-columns: 1fr; row-gap: 40px; }
   .contact-form { margin: 0; }
-  .contact-info { padding-top: 0; }
+  .contact-info { padding-top: 0; padding-right: 0; }
+  .contact-desc { padding-left: 0; }
+  .field--select::after { left: auto; right: 20px; }
+
+  .video-list .btn--outline { margin-top: 28px; }
+}
+
+/* Tablet: use the full width instead of leaving the right half empty */
+@media (min-width: 561px) and (max-width: 1180px) {
+  .video-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 0;
+  }
+  .video-item { grid-template-columns: 1fr; row-gap: 10px; }
+  .video-item + .video-item { margin-top: 0; }
+  .video-item .yt-btn,
+  .video-item:nth-child(2) .yt-btn,
+  .video-item:nth-child(3) .yt-btn { margin-top: 12px; }
+  .video-item:nth-child(3) h3 { margin-top: calc(-4 * var(--u)); }
+  .video-list .btn--outline { grid-column: 1 / -1; }
+
+  .contact-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+  }
+  .contact-info > :not(.contact-details) { grid-column: 1; }
+  .contact-details { grid-column: 2; grid-row: 1 / span 3; margin-top: 6px; }
 }
 
 @media (max-width: 900px) {
@@ -917,9 +948,16 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
   .producer { grid-template-columns: 1fr; row-gap: 24px; padding-top: 80px; }
   .producer-text { padding-top: 0; }
-  .stats { margin-top: 40px; padding-top: 0; }
+  .stats { margin-top: 40px; padding-top: 0; align-items: start; column-gap: 16px; }
   .stats dd { white-space: normal; margin-bottom: 0; }
-  .producer-photo { align-self: start; }
+  .producer-photo { align-self: start; aspect-ratio: 4 / 3; }
+  .producer-photo img {
+    width: 100%;
+    height: 100%;
+    margin-top: 0;
+    object-fit: cover;
+    object-position: 50% 42%;
+  }
 
   .awards { padding-top: 90px; }
   .award-card { grid-template-columns: 1fr; row-gap: 28px; padding: 20px; }
@@ -952,7 +990,19 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   .movie-track,
   .gallery-track { grid-auto-columns: 82%; }
 
-  .featured-video .play-btn--xl { width: 64px; height: 64px; left: calc(50% - 32px); top: calc(50% - 52px); }
+  /* phones: back to the design's square-ish frame and Figma crop */
+  .producer-photo { aspect-ratio: 585 / 560; }
+  .producer-photo img { width: 120.74%; height: auto; margin-top: -36.07%; object-fit: initial; }
+
+  .bts-head { flex-wrap: wrap; align-items: flex-end; row-gap: 12px; }
+  .bts-head > div:first-child { flex: 1 1 100%; }
+  .bts-arrows { margin: 0 0 0 auto; gap: 10px; }
+  .bts-arrows .arrow-btn { width: 40px; height: 40px; }
+  .gallery-track { margin-top: 20px; }
+
+  .featured-video { aspect-ratio: 4 / 3; }
+  .featured-video > img { left: 0; width: 100%; object-fit: cover; object-position: 30% center; }
+  .featured-video .play-btn--xl { width: 64px; height: 64px; left: calc(50% - 32px); top: calc(42% - 32px); }
   .featured-info { left: 18px; bottom: 14px; }
   .featured-info .kicker { font-size: 22px; }
   .featured-info h3 { font-size: 32px; margin-top: -4px; }
