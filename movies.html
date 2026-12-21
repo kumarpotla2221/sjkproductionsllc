@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movies | SJK Productions LLC</title>
+  <meta name="description" content="Films by SJK Productions LLC: Nuvvu Thopu Raa, Voices of Maria, Artiste and Veera Chandrahasa. Trailers, cast and crew, and songs." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="SJK Productions LLC home">
+        <img src="assets/logo.png" alt="SJK Productions LLC" />
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="movies.html" class="is-active" aria-current="page">Movies</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mv">
+    <!-- ============ NOW SHOWING ============ -->
+    <section class="container mv-now" data-film-panel="ntr">
+      <div class="mv-now-text">
+        <p class="kicker">Now Showing</p>
+        <h1 class="mv-title">Nuvvu Thopu Raa</h1>
+        <p class="mv-meta">Drama · 2019 · Not Rated · 2h 30m</p>
+        <p class="mv-now-desc">A young Indian immigrant moves to the US to spite his family. While there, he falls on hard times and learns the importance of hard work, planning, generosity, and family.</p>
+        <div class="mv-now-actions">
+          <a href="#" class="btn btn--red" data-video>Watch trailer</a>
+          <a href="#film-details" class="btn btn--outline mv-btn-outline">Know more</a>
+        </div>
+      </div>
+      <div class="mv-now-media">
+        <img src="assets/ntr-hero.png" alt="Scene from Nuvvu Thopu Raa" />
+        <a href="#" class="mv-play" data-video aria-label="Watch the Nuvvu Thopu Raa trailer"><span class="icon icon-play"></span></a>
+      </div>
+    </section>
+
+    <section class="container mv-now" data-film-panel="maria" hidden>
+      <div class="mv-now-text">
+        <p class="kicker">Now Showing</p>
+        <h1 class="mv-title">Voices of Maria</h1>
+        <p class="mv-meta">Documentary · 2021 · 1h 3m</p>
+        <p class="mv-now-desc">Hurricane Maria left 3.4 million American citizens in what came to be the longest power blackout in American history. Resilience and community work are Puerto Rico’s best hope.</p>
+        <div class="mv-now-actions">
+          <a href="#" class="btn btn--red" data-video>Watch trailer</a>
+          <a href="#" class="btn btn--outline mv-btn-outline">Know more</a>
+        </div>
+      </div>
+      <div class="mv-now-media mv-now-media--plain">
+        <!-- mirrored, as in the design -->
+        <img class="mv-mirror" src="assets/maria-hero.png" alt="A torn American flag hanging from a building wrecked by Hurricane Maria" />
+        <a href="#" class="mv-play" data-video aria-label="Watch the Voices of Maria trailer"><span class="icon icon-play"></span></a>
+      </div>
+    </section>
+
+    <section class="container mv-now" data-film-panel="artiste" hidden>
+      <div class="mv-now-text">
+        <p class="kicker">Now Showing</p>
+        <h1 class="mv-title">Artiste</h1>
+        <p class="mv-meta">Crime Thriller · 2025 · Not Rated · 2h 22m</p>
+        <p class="mv-now-desc">Murder is an art, and he is its most passionate artiste. A gripping thriller of love, revenge, drama, action, and suspense.</p>
+        <div class="mv-now-actions">
+          <a href="#" class="btn btn--red" data-video>Watch trailer</a>
+          <a href="#film-details" class="btn btn--outline mv-btn-outline">Know more</a>
+        </div>
+      </div>
+      <div class="mv-now-media mv-now-media--plain">
+        <!-- mirrored, as in the design -->
+        <img class="mv-mirror" src="assets/artiste-hero.png" alt="Scene from Artiste" />
+        <a href="#" class="mv-play" data-video aria-label="Watch the Artiste trailer"><span class="icon icon-play"></span></a>
+      </div>
+    </section>
+
+    <section class="container mv-now" data-film-panel="veera" hidden>
+      <div class="mv-now-text">
+        <p class="kicker">Now Showing</p>
+        <h1 class="mv-title">Veera Chandrahasa</h1>
+        <p class="mv-meta">Mythology · 2025 · Not Rated · 2h 40m</p>
+        <p class="mv-now-desc">In Kundala Kingdom, Chandrahasa is lovingly raised and becomes a virtuous youth, not knowing powerful foes scheme against him.</p>
+        <div class="mv-now-actions">
+          <a href="#" class="btn btn--red" data-video>Watch trailer</a>
+          <a href="#film-details" class="btn btn--outline mv-btn-outline">Know more</a>
+        </div>
+      </div>
+      <div class="mv-now-media mv-now-media--plain">
+        <img src="assets/veera-hero.png" alt="Veera Chandrahasa poster art: the king on his throne beside the Telugu title" />
+        <a href="#" class="mv-play" data-video aria-label="Watch the Veera Chandrahasa trailer"><span class="icon icon-play"></span></a>
+      </div>
+    </section>
+
+    <!-- ============ OUR SLATE ============ -->
+    <section class="container mv-slate">
+      <div class="mv-slate-text">
+        <p class="kicker">Our Slate</p>
+        <h2 class="mv-slate-title">Four Films. Four Genres.</h2>
+        <p class="mv-slate-sub">Every SJK Productions film is a bold, culturally rooted story. Pick a poster to see its details below.</p>
+      </div>
+      <div class="mv-posters">
+        <button type="button" class="mv-poster is-active" data-film="ntr" aria-pressed="true" aria-controls="film-details">
+          <img src="assets/slate-nuvvu-thopu-raa.png" alt="" />
+          <span class="mv-poster-title">Nuvvu Thopu Raa</span>
+          <span class="mv-poster-genre">Drama</span>
+        </button>
+        <button type="button" class="mv-poster" data-film="maria" aria-pressed="false" aria-controls="film-details">
+          <img src="assets/slate-voices-of-maria.png" alt="" />
+          <span class="mv-poster-title">Voices of Maria</span>
+          <span class="mv-poster-genre">Documentary</span>
+        </button>
+        <button type="button" class="mv-poster" data-film="artiste" aria-pressed="false" aria-controls="film-details">
+          <img src="assets/slate-artiste.png" alt="" />
+          <span class="mv-poster-title">Artiste</span>
+          <span class="mv-poster-genre">Crime Thriller</span>
+        </button>
+        <button type="button" class="mv-poster" data-film="veera" aria-pressed="false" aria-controls="film-details">
+          <img src="assets/slate-veera-chandrahasa.png" alt="" />
+          <span class="mv-poster-title">Veera Chandrahasa</span>
+          <span class="mv-poster-genre">Mythology</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ FILM DETAILS ============ -->
+    <section id="film-details" class="mv-details-wrap" aria-label="Film details">
+      <p class="container kicker">Film Details</p>
+
+      <article class="mv-details" data-film-panel="ntr">
+        <div class="mv-details-main">
+          <h2 class="mv-title">Nuvvu Thopu Raa</h2>
+          <p class="mv-meta mv-meta--sm">Drama · 2019 · Not Rated · 2h 30m</p>
+          <h3 class="kicker mv-cast-heading">Cast and Crew</h3>
+          <ul class="mv-cast">
+            <li>
+              <span class="mv-avatar"><img src="assets/cast-sudhakar-komakula.png" alt="" /></span>
+              <span class="mv-cast-name">Sudhakar Komakula</span>
+              <span class="mv-cast-role">Suri</span>
+            </li>
+            <li>
+              <span class="mv-avatar"><img src="assets/cast-varun-sandesh.png" alt="" style="width:133.33%;height:100%;left:-25.12%;top:-0.55%" /></span>
+              <span class="mv-cast-name">Varun Sandesh</span>
+              <span class="mv-cast-role">Kaushik</span>
+            </li>
+            <li>
+              <span class="mv-avatar"><img src="assets/cast-nitya-shetty.png" alt="" style="width:100%;height:150%;left:-0.34%;top:-10.81%" /></span>
+              <span class="mv-cast-name">Nitya Shetty</span>
+              <span class="mv-cast-role">Ramya</span>
+            </li>
+            <li>
+              <span class="mv-avatar"><img src="assets/cast-niroosha.png" alt="" style="width:100%;height:149.4%;left:0;top:-6.13%" /></span>
+              <span class="mv-cast-name">Niroosha</span>
+              <span class="mv-cast-role">Savithri</span>
+            </li>
+          </ul>
+          <p class="mv-details-desc">A young Indian immigrant moves to the US to spite his family. While there, he falls on hard times and learns the importance of hard work, planning, generosity, and family.</p>
+        </div>
+        <div class="mv-crew">
+          <div class="mv-crew-item">
+            <span class="mv-crew-photo"><img src="assets/crew-harinath-babu.png" alt="Harinath Babu B." style="width:100%;height:134.8%;left:-0.11%;top:0.13%" /></span>
+            <p class="mv-crew-label">Written &amp; directed by:</p>
+            <p class="mv-crew-name mv-crew-name--lg">Harinath Babu B.</p>
+          </div>
+          <div class="mv-crew-item">
+            <span class="mv-crew-photo"><img src="assets/crew-james-watt-kommu.png" alt="Dr. James Watt Kommu" style="width:158.09%;height:213.43%;left:-34.3%;top:-0.22%" /></span>
+            <p class="mv-crew-label">Produced by:</p>
+            <p class="mv-crew-name">Dr. James Watt Kommu</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="mv-details" data-film-panel="artiste" hidden>
+        <div class="mv-details-main">
+          <h2 class="mv-title">Artiste</h2>
+          <p class="mv-meta mv-meta--sm">Crime Thriller · 2025 · Not Rated · 2h 22m</p>
+          <h3 class="kicker mv-cast-heading">Cast and Crew</h3>
+          <ul class="mv-cast">
+            <li>
+              <span class="mv-avatar"><img src="assets/cast-prabhakar.png" alt="" /></span>
+              <span class="mv-cast-name">Prabhakar</span>
+              <span class="mv-cast-role">Ravi</span>
+            </li>
+            <li>
+              <span class="mv-avatar"><img src="assets/cast-satyam-rajesh.png" alt="" style="width:100%;height:150%;left:-0.03%;top:-0.6%" /></span>
+              <span class="mv-cast-name">Satyam Rajesh</span>
+              <span class="mv-cast-role">Prakash</span>
+            </li>
+            <li>
+              <span class="mv-avatar"><img src="assets/cast-tanikella-bharani.png" alt="" style="width:149.86%;height:100%;left:-24.81%;top:-0.12%" /></span>
+              <span class="mv-cast-name">Tanikella Bharani</span>
+              <span class="mv-cast-role">Cast</span>
+            </li>
+            <li>
+              <span class="mv-avatar"><img src="assets/cast-sonia-akula.png" alt="" /></span>
+              <span class="mv-cast-name">Sonia Akula</span>
+              <span class="mv-cast-role">Surekha</span>
+            </li>
+          </ul>
+          <p class="mv-details-desc">Murder is an art, and he is its most passionate artiste. This gripping thriller weaves love, revenge, drama, action, and suspense into a chilling masterpiece of crime and obsession.</p>
+        </div>
+        <div class="mv-crew">
+          <div class="mv-crew-item">
+            <span class="mv-crew-photo"><img src="assets/crew-ratan-rishi.png" alt="Ratan Rishi" /></span>
+            <p class="mv-crew-label">Written &amp; directed by:</p>
+            <p class="mv-crew-name mv-crew-name--lg">Ratan Rishi</p>
+          </div>
+          <div class="mv-crew-item">
+            <span class="mv-crew-photo"><img src="assets/crew-james-watt-kommu-2.png" alt="Dr. James Watt Kommu" /></span>
+            <p class="mv-crew-label">Produced by:</p>
+            <p class="mv-crew-name mv-crew-name--lg">Dr. James Watt Kommu</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="mv-details" data-film-panel="veera" hidden>
+        <div class="mv-details-main">
+          <h2 class="mv-title">Veera Chandrahasa</h2>
+          <p class="mv-meta mv-meta--sm">Mythology · 2025 · Not Rated · 2h 40m</p>
+          <h3 class="kicker mv-cast-heading">Cast and Crew</h3>
+          <ul class="mv-cast">
+            <li>
+              <span class="mv-avatar"><img src="assets/cast-shivarajkumar.png" alt="" /></span>
+              <span class="mv-cast-name">Shivarajkumar</span>
+              <span class="mv-cast-role">Shiva Puttaswamy</span>
+            </li>
+            <li>
+              <span class="mv-avatar"><img src="assets/cast-garuda-ram.png" alt="" /></span>
+              <span class="mv-cast-name">Garuda Ram</span>
+              <span class="mv-cast-role">Garudaksha </span>
+            </li>
+            <li>
+              <span class="mv-avatar"><img src="assets/cast-shithil-shetty.png" alt="" /></span>
+              <span class="mv-cast-name">Shithil Shetty</span>
+              <span class="mv-cast-role">Chandrahasa</span>
+            </li>
+            <li>
+              <span class="mv-avatar"><img src="assets/cast-uday-kadabaal.png" alt="" /></span>
+              <span class="mv-cast-name">Uday Kadabaal</span>
+              <span class="mv-cast-role">Madana</span>
+            </li>
+          </ul>
+          <p class="mv-details-desc">In Kundala Kingdom, Chandrahasa is lovingly raised and becomes a virtuous youth, not knowing powerful foes scheme against him.</p>
+        </div>
+        <div class="mv-crew mv-crew--compact">
+          <div class="mv-crew-item">
+            <span class="mv-crew-photo"><img src="assets/crew-ravi-basrur.png" alt="Ravi Basrur" /></span>
+            <p class="mv-crew-label">Written &amp; directed by:</p>
+            <p class="mv-crew-name mv-crew-name--lg">Ravi Basrur</p>
+          </div>
+          <div class="mv-crew-item">
+            <span class="mv-crew-photo"><img src="assets/crew-james-watt-kommu-2.png" alt="Dr. James Watt Kommu" /></span>
+            <p class="mv-crew-label">Telugu dubbing rights:</p>
+            <p class="mv-crew-name">Dr. James Watt Kommu</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ MORE FROM THIS MOVIE ============ -->
+    <section class="container mv-videos" data-film-panel="ntr">
+      <h2 class="section-title">More from this <span class="red">movie</span></h2>
+      <p class="section-sub">Audio and Video Library of this Movie</p>
+      <div class="mv-video-grid">
+        <article class="mv-video">
+          <a href="#" data-video aria-label="Play Nakentho Nachinde"><img src="assets/video-nakentho-nachinde.jpg" alt="Nakentho Nachinde full video song thumbnail" /></a>
+          <p class="video-type">Full Video Song</p>
+          <div class="mv-video-row">
+            <h3>Nakentho Nachinde</h3>
+            <a href="#" class="yt-btn" data-video>Watch on YouTube</a>
+          </div>
+        </article>
+        <article class="mv-video">
+          <a href="#" data-video aria-label="Play Raro Naa Suri"><img src="assets/video-raro-naa-suri.jpg" alt="Raro Naa Suri full video song thumbnail" /></a>
+          <p class="video-type">Full Video Song</p>
+          <div class="mv-video-row">
+            <h3>Raro Naa Suri</h3>
+            <a href="#" class="yt-btn" data-video>Watch on YouTube</a>
+          </div>
+        </article>
+        <article class="mv-video">
+          <a href="#" data-video aria-label="Play Akasham"><img src="assets/video-akasham.jpg" alt="Akasham full video song thumbnail" /></a>
+          <p class="video-type">Full Video Song</p>
+          <div class="mv-video-row">
+            <h3>Akasham</h3>
+            <a href="#" class="yt-btn" data-video>Watch on YouTube</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container mv-videos" data-film-panel="artiste" hidden>
+      <h2 class="section-title">More from this <span class="red">movie</span></h2>
+      <p class="section-sub">Audio and Video Library of this Movie</p>
+      <div class="mv-video-grid">
+        <article class="mv-video">
+          <a href="#" data-video aria-label="Play Artiste official trailer"><img src="assets/video-artiste-trailer-out-now.jpg" alt="Artiste trailer out now thumbnail" /></a>
+          <p class="video-type">Trailer Out Now</p>
+          <div class="mv-video-row">
+            <h3>Artiste Official Trailer</h3>
+            <a href="#" class="yt-btn" data-video>Watch on YouTube</a>
+          </div>
+        </article>
+        <article class="mv-video">
+          <a href="#" data-video aria-label="Play Artiste official glimpse"><img src="assets/video-artiste-glimpse.jpg" alt="Artiste glimpse out now thumbnail" /></a>
+          <p class="video-type">Official Glimpse</p>
+          <div class="mv-video-row">
+            <h3>Glimpse Out Now</h3>
+            <a href="#" class="yt-btn" data-video>Watch on YouTube</a>
+          </div>
+        </article>
+        <article class="mv-video">
+          <a href="#" data-video aria-label="Play Artiste trailer"><img src="assets/video-artiste-trailer.jpg" alt="Artiste trailer thumbnail" /></a>
+          <p class="video-type">Official Trailer</p>
+          <div class="mv-video-row">
+            <h3>Artiste Trailer</h3>
+            <a href="#" class="yt-btn" data-video>Watch on YouTube</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container mv-videos" data-film-panel="veera" hidden>
+      <h2 class="section-title">More from this <span class="red">movie</span></h2>
+      <p class="section-sub">Audio and Video Library of this Movie</p>
+      <div class="mv-video-grid">
+        <article class="mv-video">
+          <a href="#" data-video aria-label="Play A Forgotten Past Returns"><img src="assets/video-veera-teaser.jpg" alt="Veera Chandrahasa teaser thumbnail: A forgotten past comes back" /></a>
+          <p class="video-type">Official Teaser</p>
+          <div class="mv-video-row">
+            <h3>A Forgotten Past Returns</h3>
+            <a href="#" class="yt-btn" data-video>Watch on YouTube</a>
+          </div>
+        </article>
+        <article class="mv-video">
+          <a href="#" data-video aria-label="Play Dr. Kommu’s speech"><img src="assets/video-veera-pre-release.jpg" alt="Veera Chandrahasa pre-release event thumbnail" /></a>
+          <p class="video-type">Pre-Release Event</p>
+          <div class="mv-video-row">
+            <h3>Dr. Kommu’s Speech</h3>
+            <a href="#" class="yt-btn" data-video>Watch on YouTube</a>
+          </div>
+        </article>
+        <article class="mv-video">
+          <a href="#" data-video aria-label="Play Father Disowns His Son"><img src="assets/video-veera-scene.jpg" alt="Veera Chandrahasa scene thumbnail: Father disowns his own son" /></a>
+          <p class="video-type">Scene</p>
+          <div class="mv-video-row">
+            <h3>Father Disowns His Son</h3>
+            <a href="#" class="yt-btn" data-video>Watch on YouTube</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo" aria-label="SJK Productions LLC home"><img src="assets/logo.png" alt="SJK Productions LLC" /></a>
+        <p>SJK Productions LLC is an independent, US-based production house making films that cross borders, languages and genres.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="movies.html">Movies</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="movies.html">Upcoming Projects</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Follow us</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/sjkentertainments/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@sjkentertainments" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.instagram.com/sjkentertainments/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          <li><a href="https://www.imdb.com/name/nm9456523/" target="_blank" rel="noopener noreferrer">IMDb</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 SJK Productions LLC. All rights reserved.</p>
+      <p><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

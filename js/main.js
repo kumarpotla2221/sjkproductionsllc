@@ -20,26 +20,6 @@
     })
   );
 
-  /* ---------- Highlight nav link for the section in view ---------- */
-  const navLinks = [...nav.querySelectorAll("a")];
-  const sectionFor = { home: "#home", movies: "#movies", about: "#about", contact: "#contact" };
-  const observed = Object.keys(sectionFor)
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-
-  const setActive = (id) =>
-    navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === sectionFor[id]));
-
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) setActive(e.target.id);
-      });
-    },
-    { rootMargin: "-45% 0px -50% 0px" }
-  );
-  observed.forEach((s) => io.observe(s));
-
   /* ---------- Carousel helper ---------- */
   function setupCarousel(root, { onIndex } = {}) {
     const track = root.querySelector("[data-track]");
@@ -90,49 +70,79 @@
 
   /* Movies: the white-bordered "active" card follows the arrow and hover */
   const movies = document.querySelector("#movies .carousel");
-  const movieCarousel = setupCarousel(movies, {
-    onIndex: (i, items) => items.forEach((c, n) => c.classList.toggle("is-active", n === i)),
-  });
-  movieCarousel.items.forEach((card, i) =>
-    card.addEventListener("mouseenter", () => {
-      movieCarousel.items.forEach((c, n) => c.classList.toggle("is-active", n === i));
-    })
-  );
+  if (movies) {
+    const movieCarousel = setupCarousel(movies, {
+      onIndex: (i, items) => items.forEach((c, n) => c.classList.toggle("is-active", n === i)),
+    });
+    movieCarousel.items.forEach((card, i) =>
+      card.addEventListener("mouseenter", () => {
+        movieCarousel.items.forEach((c, n) => c.classList.toggle("is-active", n === i));
+      })
+    );
+  }
 
   /* Behind the scenes: red scrollbar thumb tracks the current photo */
   const bts = document.getElementById("gallery");
-  const thumb = bts.querySelector(".scrollbar-thumb");
-  const btsCarousel = setupCarousel(bts, {
-    onIndex: (i, items) => {
-      // thumb spans the width of one photo and slides to the current one
-      const track = bts.querySelector(".scrollbar");
-      const first = items[0].getBoundingClientRect().width;
-      const step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : first;
-      const maxLeft = track.clientWidth - first;
-      thumb.style.width = first + "px";
-      thumb.style.left = Math.min(step * i, maxLeft) + "px";
-    },
-  });
+  if (bts) {
+    const thumb = bts.querySelector(".scrollbar-thumb");
+    const btsCarousel = setupCarousel(bts, {
+      onIndex: (i, items) => {
+        // thumb spans the width of one photo and slides to the current one
+        const track = bts.querySelector(".scrollbar");
+        const first = items[0].getBoundingClientRect().width;
+        const step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : first;
+        const maxLeft = track.clientWidth - first;
+        thumb.style.width = first + "px";
+        thumb.style.left = Math.min(step * i, maxLeft) + "px";
+      },
+    });
 
-  window.addEventListener("resize", () => btsCarousel.go(0));
+    window.addEventListener("resize", () => btsCarousel.go(0));
+  }
 
-  /* ---------- Video links: placeholders until real URLs are added ---------- */
-  document.querySelectorAll("[data-video]").forEach((el) => {
-    if (el.getAttribute("href") === "#") {
-      el.addEventListener("click", (e) => e.preventDefault());
-    }
-  });
+  /* ---------- Movies page: a poster picks which film's details show ---------- */
+  const posters = [...document.querySelectorAll(".mv-poster[data-film]")];
+  if (posters.length) {
+    const panels = [...document.querySelectorAll("[data-film-panel]")];
+    const details = document.getElementById("film-details");
+
+    posters.forEach((poster) =>
+      poster.addEventListener("click", () => {
+        const film = poster.dataset.film;
+        posters.forEach((p) => {
+          const on = p === poster;
+          p.classList.toggle("is-active", on);
+          p.setAttribute("aria-pressed", String(on));
+        });
+        panels.forEach((panel) => (panel.hidden = panel.dataset.filmPanel !== film));
+        // a film with no details article hides the whole "Film details" block
+        details.hidden = !details.querySelector("[data-film-panel]:not([hidden])");
+
+        // bring the first part of the page that changed into view
+        const first = panels.find((panel) => !panel.hidden);
+        if (first) first.scrollIntoView({ behavior: "smooth", block: "start" });
+      })
+    );
+  }
+
+  /* ---------- Placeholder links (href="#") do nothing until real URLs are added ---------- */
+  document.querySelectorAll('a[href="#"]').forEach((el) =>
+    el.addEventListener("click", (e) => e.preventDefault())
+  );
 
   /* ---------- Contact form ---------- */
   const form = document.querySelector(".contact-form");
+  if (!form) return;
   const status = form.querySelector(".form-status");
   const select = form.querySelector("select");
 
-  select.addEventListener("change", () => {
-    const has = select.value !== "";
-    select.classList.toggle("has-value", has);
-    select.closest(".field").classList.toggle("has-value", has);
-  });
+  if (select) {
+    select.addEventListener("change", () => {
+      const has = select.value !== "";
+      select.classList.toggle("has-value", has);
+      select.closest(".field").classList.toggle("has-value", has);
+    });
+  }
 
   form.addEventListener("input", (e) => {
     const field = e.target.closest(".field");
@@ -160,9 +170,9 @@
     const body =
       `Name: ${data.get("name")}\n` +
       `Email: ${data.get("email")}\n` +
-      `Phone: ${data.get("phone") || "-"}\n` +
-      `Inquiry type: ${data.get("inquiry") || "-"}\n\n` +
-      `${data.get("message")}`;
+      (data.has("phone") ? `Phone: ${data.get("phone") || "-"}\n` : "") +
+      (data.has("inquiry") ? `Inquiry type: ${data.get("inquiry") || "-"}\n` : "") +
+      `\n${data.get("message")}`;
 
     window.location.href =
       "mailto:info@sjkproductionsllc.com?subject=" +
