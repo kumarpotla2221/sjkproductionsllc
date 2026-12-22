@@ -1561,7 +1561,7 @@ a.cp-card-value:hover { color: var(--red); }
 .mv-crew-photo { width: 100%; aspect-ratio: 204 / 148; border-radius: 19px; }
 .mv-crew-label { margin-top: 7px; color: var(--muted); }
 .mv-crew-name { margin-top: -3px; color: var(--muted); }
-.mv-crew-name--lg { font-size: 24px; }
+.mv-crew-name--lg { font-size: 15px; }
 /* Veera Chandrahasa's crew card uses 12px labels */
 .mv-crew--compact .mv-crew-label { font-size: 12px; line-height: 1.5; }
 .mv-crew--compact .mv-crew-name { margin-top: -2px; }
